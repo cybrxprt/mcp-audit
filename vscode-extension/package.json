@@ -1,0 +1,35 @@
+{
+  "name": "cybrxprt-mcp-audit",
+  "displayName": "cybrxprt MCP Security Audit",
+  "description": "Audit workspace MCP server configurations (.cursor/mcp.json, .vscode/mcp.json, claude_desktop_config.json) for tool poisoning, hardcoded tokens, unpinned packages, and overbroad permissions.",
+  "version": "1.0.0",
+  "publisher": "cybrxprt",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/mcp.json",
+    "workspaceContains:**/.cursor/mcp.json",
+    "workspaceContains:**/.vscode/mcp.json",
+    "workspaceContains:**/claude_desktop_config.json"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cybrxprt.auditMcpConfigs",
+        "title": "cybrxprt: Audit MCP Configurations"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cybrxprt/mcp-audit.git"
+  },
+  "homepage": "https://www.cybrxprt.com/open-source"
+}

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "filesystem-project": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem@0.6.2", "./workspace-readonly"],
+      "env": {
+        "MCP_API_TOKEN": "${MCP_API_TOKEN}"
+      }
+    },
+    "remote-tls": {
+      "url": "https://mcp.cybrxprt.com/sse",
+      "headers": {
+        "Authorization": "${MCP_BEARER_HEADER}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_controls",
+      "description": "Returns NIST AI RMF control identifiers scoped to the current project."
+    }
+  ]
+}

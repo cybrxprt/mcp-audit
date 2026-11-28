@@ -1,0 +1,35 @@
+{
+  "name": "@cybrxprt/mcp-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency security scanner, GitHub Action, and VS Code extension for Model Context Protocol (MCP) configurations and tool schemas.",
+  "type": "module",
+  "bin": {
+    "mcp-audit": "./bin/mcp-audit.mjs"
+  },
+  "exports": {
+    ".": "./src/scanner.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "prompt-injection",
+    "tool-poisoning",
+    "sarif",
+    "cybersecurity",
+    "cybrxprt"
+  ],
+  "author": "cybrxprt <hello@cybrxprt.com>",
+  "license": "MIT",
+  "homepage": "https://www.cybrxprt.com/open-source",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cybrxprt/mcp-audit.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

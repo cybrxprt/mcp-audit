@@ -1,0 +1,43 @@
+name: "cybrxprt MCP Security Audit"
+description: "Scan MCP configuration files and tool schemas for tool poisoning, hardcoded secrets, unpinned packages, and broad scopes."
+author: "cybrxprt"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  path:
+    description: "Directory or file path to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail workflow: critical, high, medium, low, none"
+    required: false
+    default: "high"
+  sarif-file:
+    description: "Path to write SARIF 2.1.0 output"
+    required: false
+    default: "mcp-audit.sarif"
+
+outputs:
+  findings-count:
+    description: "Total number of findings detected"
+    value: ${{ steps.run.outputs.findings }}
+  sarif-file:
+    description: "Generated SARIF file path"
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run mcp-audit
+      id: run
+      shell: bash
+      run: |
+        set +e
+        node "${{ github.action_path }}/bin/mcp-audit.mjs" "${{ inputs.path }}" --format sarif --out "${{ inputs.sarif-file }}" --fail-on "${{ inputs.fail-on }}"
+        EXIT_CODE=$?
+        COUNT=$(node -e "const fs=require('fs');const s=JSON.parse(fs.readFileSync('${{ inputs.sarif-file }}','utf8'));console.log(s.runs[0].results.length);")
+        echo "findings=${COUNT}" >> "$GITHUB_OUTPUT"
+        node "${{ github.action_path }}/bin/mcp-audit.mjs" "${{ inputs.path }}" --format table --fail-on "${{ inputs.fail-on }}"
+        exit $EXIT_CODE
