@@ -11,9 +11,9 @@ Built by [cybrxprt](https://www.cybrxprt.com/open-source) · Need deeper agentic
 Scan your project directory or local Cursor / Claude config with Node 20+:
 
 ```bash
-npx @cybrxprt/mcp-audit .
+npx -y github:cybrxprt/mcp-audit .
 # or scan a specific config and emit SARIF for GitHub Code Scanning:
-npx @cybrxprt/mcp-audit ~/.cursor/mcp.json --format sarif --out mcp-audit.sarif
+npx -y github:cybrxprt/mcp-audit ~/.cursor/mcp.json --format sarif --out mcp-audit.sarif
 ```
 
 Local check with git clone:
@@ -53,7 +53,7 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: cybrxprt/mcp-audit@main
+      - uses: cybrxprt/mcp-audit@v1.0.0
         with:
           path: "."
           fail-on: "high"
